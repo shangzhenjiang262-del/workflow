@@ -1,0 +1,139 @@
+/* =============================================
+   NexCRM — Element Plus SCSS 主题覆盖
+   通过 @forward 在编译期覆盖 EP 源码变量
+   EP 会自动生成 light-1~9 / dark-2 派生色
+   ============================================= */
+
+@forward 'element-plus/theme-chalk/src/common/var.scss' with (
+
+  // ===== 色彩系统 =====
+  $colors: (
+    'primary': (
+      'base': #2563eb,
+    ),
+    'success': (
+      'base': #10b981,
+    ),
+    'warning': (
+      'base': #f59e0b,
+    ),
+    'danger': (
+      'base': #ef4444,
+    ),
+    'error': (
+      'base': #ef4444,
+    ),
+    'info': (
+      'base': #64748b,
+    ),
+  ),
+
+  // ===== 文字颜色 =====
+  $text-color: (
+    'primary': #0f172a,
+    'regular': #475569,
+    'secondary': #64748b,
+    'placeholder': #94a3b8,
+    'disabled': #cbd5e1,
+  ),
+
+  // ===== 边框 =====
+  $border-color: (
+    '': #e2e8f0,
+    'light': #f1f5f9,
+    'lighter': #f8fafc,
+    'extra-light': #f8fafc,
+    'dark': #cbd5e1,
+    'darker': #94a3b8,
+  ),
+
+  // ===== 圆角 =====
+  $border-radius: (
+    'base': 8px,
+    'small': 6px,
+    'round': 20px,
+    'circle': 100%,
+  ),
+
+  // ===== 填充色 =====
+  $fill-color: (
+    '': #f1f5f9,
+    'light': #f1f5f9,
+    'lighter': #f8fafc,
+    'extra-light': #f8fafc,
+    'dark': #e2e8f0,
+    'darker': #cbd5e1,
+    'blank': #ffffff,
+  ),
+
+  // ===== 背景色 =====
+  $bg-color: (
+    '': #ffffff,
+    'page': #f8fafc,
+    'overlay': #ffffff,
+  ),
+
+  // ===== 字体 =====
+  $font-family: (
+    '': "'Inter', system-ui, sans-serif",
+  ),
+
+  $font-size: (
+    'extra-large': 20px,
+    'large': 18px,
+    'medium': 16px,
+    'base': 14px,
+    'small': 13px,
+    'extra-small': 12px,
+  ),
+
+  // ===== 组件尺寸（影响 Input / Select 高度）=====
+  $common-component-size: (
+    'large': 48px,
+    'default': 38px,
+    'small': 32px,
+  ),
+
+  // ===== 按钮 =====
+  $button-padding-vertical: (
+    'large': 11px,
+    'default': 9px,
+    'small': 7px,
+  ),
+
+  $button-padding-horizontal: (
+    'large': 22px,
+    'default': 18px,
+    'small': 14px,
+  ),
+
+  $button-font-size: (
+    'large': 15px,
+    'default': 14px,
+    'small': 13px,
+  ),
+
+  // ===== Checkbox =====
+  $checkbox: (
+    'font-size': 14px,
+    'input-height': 16px,
+    'input-width': 16px,
+  ),
+
+  // ===== Radio =====
+  $radio: (
+    'input-height': 16px,
+    'input-width': 16px,
+  ),
+
+  // ===== Dialog =====
+  $dialog: (
+    'border-radius': 16px,
+  ),
+
+  // ===== Card =====
+  $card: (
+    'border-radius': 12px,
+    'border-color': #e2e8f0,
+  ),
+);
