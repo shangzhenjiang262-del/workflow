@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>编辑需求文档 — 产品经理 AI 工作台</title>
+    <script>
+      // 强制清除本页缓存：首次访问时添加随机参数刷新
+      (function() {
+        if (!sessionStorage.getItem('doc_edit_loaded_v3')) {
+          sessionStorage.setItem('doc_edit_loaded_v3', '1');
+          var url = new URL(location.href);
+          url.searchParams.set('_r', Date.now());
+          location.replace(url.toString());
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="css/app.css?v=20260513-tag-selector-v3" />
+    <link rel="stylesheet" href="css/doc.css?v=20260513-tag-selector-v3" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="shell__header">
+        <div class="shell__header-inner">
+          <div class="shell__brand">
+            <span class="shell__brand-mark" aria-hidden="true"></span>
+            <a href="index.html">产品经理 AI 工作台</a>
+          </div>
+          <span class="shell__tagline">需求文档</span>
+        </div>
+      </header>
+      <main class="shell__main">
+        <div class="page-head">
+          <div class="page-head__row">
+            <a class="btn-back" href="doc.html">← 返回文档管理</a>
+          </div>
+          <h1 class="page-title" id="edit-page-title">编辑需求文档</h1>
+        </div>
+        <div class="doc-card doc-card--flat" id="edit-root"><p class="doc-muted doc-app-loading">正在加载工作区…</p></div>
+      </main>
+      <footer class="shell__footer">
+        <div class="shell__footer-inner">
+          通过 Node 服务访问时数据写入 MySQL；离线打开页面时使用 localStorage。
+        </div>
+      </footer>
+    </div>
+    <script src="js/doc-store.js?v=20260518-pool-multi"></script>
+    <script src="js/pool-store.js?v=20260513-tag-selector-v3"></script>
+    <script src="js/doc-edit.js?v=20260518-pool-multi"></script>
+    <script>
+      (function () {
+        var sp = new URLSearchParams(location.search || "");
+        var readonly = sp.get("readonly");
+        var roToken = sp.get("roToken");
+        if (!readonly && !roToken) return;
+        document.querySelectorAll('a[href]').forEach(function (a) {
+          var href = a.getAttribute("href") || "";
+          if (!href || href.indexOf("http://") === 0 || href.indexOf("https://") === 0 || href.indexOf("#") === 0) return;
+          var u = new URL(href, location.href);
+          if (readonly && !u.searchParams.has("readonly")) u.searchParams.set("readonly", readonly);
+          if (roToken && !u.searchParams.has("roToken")) u.searchParams.set("roToken", roToken);
+          a.setAttribute("href", u.pathname + u.search + u.hash);
+        });
+      })();
+    </script>
+  </body>
+</html>

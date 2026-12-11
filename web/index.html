@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>产品经理 AI 工作台</title>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="shell__header">
+        <div class="shell__header-inner">
+          <div class="shell__brand">
+            <span class="shell__brand-mark" aria-hidden="true"></span>
+            <a href="index.html">产品经理 AI 工作台</a>
+          </div>
+          <span class="shell__tagline">需求文档 · 需求池 · 竞品分析</span>
+        </div>
+      </header>
+      <main class="shell__main">
+        <header class="page-hero">
+          <h1 class="page-title">工作台入口</h1>
+          <p class="page-desc">
+            需求文档与需求池模块推荐在仓库 <code>server</code> 目录执行 <code>npm install</code> 与 <code>npm start</code>，按终端提示用浏览器打开（默认
+            <code>http://127.0.0.1:3765/</code>），数据持久化到 MySQL。若仅用静态方式打开
+            <code>web</code> 下的页面，则仍使用浏览器 localStorage。
+          </p>
+        </header>
+        <div class="entry-grid">
+          <a class="entry-card" href="doc.html">
+            <span class="entry-card__icon" aria-hidden="true">📄</span>
+            <h2 class="entry-card__title">需求文档管理</h2>
+            <p class="entry-card__text">
+              集中编写与维护 PRD、用户故事及变更说明，支持按需求归档与版本追溯。可沉淀背景、目标、范围、流程与验收标准，便于评审对齐与研发查阅。
+            </p>
+            <div class="entry-card__footer">
+              <span class="entry-card__cta">进入 <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="entry-card" href="pool.html">
+            <span class="entry-card__icon" aria-hidden="true">📋</span>
+            <h2 class="entry-card__title">需求池管理</h2>
+            <p class="entry-card__text">
+              维护需求池中的条目、状态与优先级，形成从「收集—评估—排期」的可视视图。支持按迭代或主题筛选，后续可与文档、TAPD 等台账联动，避免需求散落各处。
+            </p>
+            <div class="entry-card__footer">
+              <span class="entry-card__cta">进入 <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="entry-card" href="competitor.html">
+            <span class="entry-card__icon" aria-hidden="true">🔭</span>
+            <h2 class="entry-card__title">竞品分析管理</h2>
+            <p class="entry-card__text">
+              结构化记录竞品动态、功能对比、定价与渠道等可见信息，并整理结论与待验证假设。支持按课题归档，便于复盘与向需求池、文档输出可引用结论。
+            </p>
+            <div class="entry-card__footer">
+              <span class="entry-card__cta">进入 <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </main>
+      <footer class="shell__footer">
+        <div class="shell__footer-inner">
+          静态入口；需求文档与需求池请优先通过 server 启动以使用数据库
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var sp = new URLSearchParams(location.search || "");
+        var readonly = sp.get("readonly");
+        var roToken = sp.get("roToken");
+        if (readonly || roToken) {
+          document.querySelectorAll('a[href]').forEach(function (a) {
+            var href = a.getAttribute("href") || "";
+            if (!href || href.indexOf("http://") === 0 || href.indexOf("https://") === 0 || href.indexOf("#") === 0) return;
+            var u = new URL(href, location.href);
+            if (readonly && !u.searchParams.has("readonly")) u.searchParams.set("readonly", readonly);
+            if (roToken && !u.searchParams.has("roToken")) u.searchParams.set("roToken", roToken);
+            a.setAttribute("href", u.pathname + u.search + u.hash);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,236 @@
+.pool-main {
+  max-width: min(1520px, calc(100vw - 32px));
+}
+
+.pool-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+}
+
+.pool-banner {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #fbbf24;
+  border-radius: var(--radius-sm);
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 0.875rem;
+}
+
+.pool-filter {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.7fr) repeat(4, minmax(130px, 1fr)) auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.pool-filter .doc-input {
+  min-width: 0;
+}
+
+.pool-filter-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.pool-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.pool-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.pool-table {
+  min-width: 1480px;
+  margin: 0;
+}
+
+.pool-table th {
+  white-space: nowrap;
+}
+
+.pool-table td {
+  vertical-align: top;
+}
+
+.pool-actions-head,
+.pool-actions-cell {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  min-width: 132px;
+  background: #ffffff;
+  box-shadow: -8px 0 12px -12px rgba(15, 23, 42, 0.35);
+}
+
+.pool-actions-head {
+  z-index: 3;
+  background: #f8fafc;
+}
+
+.pool-table__name {
+  min-width: 180px;
+  max-width: 260px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pool-table__detail {
+  min-width: 260px;
+  max-width: 380px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.pool-status,
+.pool-priority {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pool-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+  justify-content: flex-end;
+}
+
+.pool-empty {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.pool-modal {
+  max-width: 1040px;
+}
+
+.pool-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pool-form-section {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.pool-form-section:first-child {
+  border-color: #bfdbfe;
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+}
+
+.pool-form-section__head {
+  padding: 13px 14px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pool-form-section__head h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.pool-form-section__head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.pool-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.pool-form__field {
+  min-width: 0;
+}
+
+.pool-form__field--wide {
+  grid-column: span 3;
+}
+
+.pool-form__field label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pool-form__actions {
+  position: sticky;
+  bottom: -22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 2px -18px -22px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.94);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.pool-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.pool-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .pool-filter {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pool-filter-actions {
+    grid-column: span 2;
+    justify-content: flex-start;
+  }
+
+  .pool-form {
+    gap: 12px;
+  }
+
+  .pool-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pool-form__field--wide {
+    grid-column: span 1;
+  }
+}
